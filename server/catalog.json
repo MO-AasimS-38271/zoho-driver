@@ -1,0 +1,7680 @@
+[
+ {
+  "id": "get_all_workspaces",
+  "name": "Get all workspaces",
+  "method": "GET",
+  "path": "/teams/",
+  "scope": "ZohoSprints.teams.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_workspace_settings",
+  "name": "Get workspace settings",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/",
+  "scope": "ZohoSprints.teams.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_all_link_types",
+  "name": "Get all link types",
+  "method": "GET",
+  "path": "/team/{teamId}/linktype/",
+  "scope": "ZohoSprints.teams.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data"
+  }
+ },
+ {
+  "id": "get_tags",
+  "name": "Get tags",
+  "method": "GET",
+  "path": "/team/{teamId}/tags/",
+  "scope": "ZohoSprints.teams.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "tagIdarr",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "1000"
+  }
+ },
+ {
+  "id": "get_global_log_hours",
+  "name": "Get global log hours",
+  "method": "GET",
+  "path": "/team/{teamId}/portfolio/{viewType}/modules/{moduleId}/view/{viewNumber}/",
+  "scope": "ZohoSprints.globalview.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50"
+  }
+ },
+ {
+  "id": "add_company_holidays",
+  "name": "Add company holidays",
+  "method": "POST",
+  "path": "/team/{teamId}/settings/holidays/",
+  "scope": "ZohoSprints.teams.CREATE",
+  "params": [
+   {
+    "name": "date",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "date": "2017-12-25",
+   "name": "Christmas"
+  }
+ },
+ {
+  "id": "add_link_type",
+  "name": "Add link type",
+  "method": "POST",
+  "path": "/team/{teamId}/linktype/",
+  "scope": "ZohoSprints.teams.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "linktypename",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "revlinktypename",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "addlinktype",
+   "linktypename": "Blocks",
+   "revlinktypename": "Is blocked by"
+  }
+ },
+ {
+  "id": "add_custom_tag",
+  "name": "Add custom tag",
+  "method": "POST",
+  "path": "/team/{teamId}/tag/",
+  "scope": "ZohoSprints.teams.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "createtag",
+   "name": "Automation",
+   "color": "#3CB371"
+  }
+ },
+ {
+  "id": "update_link_type",
+  "name": "Update link type",
+  "method": "POST",
+  "path": "/team/{teamId}/linktype/{linktypeId}/",
+  "scope": "ZohoSprints.teams.UPDATE",
+  "params": [
+   {
+    "name": "linktypename",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "revlinktypename",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "linktypename": "Blocks",
+   "revlinktypename": "Is Blocked by"
+  }
+ },
+ {
+  "id": "update_custom_tag",
+  "name": "Update custom tag",
+  "method": "POST",
+  "path": "/team/{teamId}/tag/{tagId}/",
+  "scope": "ZohoSprints.teams.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "edittag",
+   "name": "Features",
+   "color": "#ffc500"
+  }
+ },
+ {
+  "id": "delete_link_type",
+  "name": "Delete link type",
+  "method": "DELETE",
+  "path": "/team/{teamId}/linktype/{linktypeId}/",
+  "scope": "ZohoSprints.teams.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_custom_tag",
+  "name": "Delete custom tag",
+  "method": "DELETE",
+  "path": "/team/{teamId}/tag/{tagId}/",
+  "scope": "ZohoSprints.teams.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_projects",
+  "name": "Get projects",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "projectstatus",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "viewby",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_project_groups",
+  "name": "Get project groups",
+  "method": "GET",
+  "path": "/team/{teamId}/projectgroups/",
+  "scope": "ZohoSprints.projectgroups.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "get_project_backlog",
+  "name": "Get project backlog",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "getbacklog"
+  }
+ },
+ {
+  "id": "get_project_details",
+  "name": "Get project details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "get_project_priorities",
+  "name": "Get project priorities",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/priority/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "create_project_group",
+  "name": "Create project group",
+  "method": "POST",
+  "path": "/team/{teamId}/projectgroups/",
+  "scope": "ZohoSprints.projectgroups.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "create",
+   "name": "New group"
+  }
+ },
+ {
+  "id": "create_project",
+  "name": "Create project",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/",
+  "scope": "ZohoSprints.projects.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "desc",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "owner",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "projgroup",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "itemlayoutid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "epiclayoutid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "meetinglayoutid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "projectlayoutid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "prefix",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "estimationtype",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "pointsarr",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "clonefrom",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-20]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Online Shopping - Demo Project",
+   "desc": "",
+   "owner": "579000000002003",
+   "projgroup": "579000000002033",
+   "itemlayoutid": "1026000000026003",
+   "epiclayoutid": "1026000000026005",
+   "meetinglayoutid": "1026000000026007",
+   "projectlayoutid": "1026000000026007",
+   "prefix": "SP",
+   "estimationtype": "0",
+   "startdate": "2017-07-31T18:30:00+05:30",
+   "enddate": "2017-11-29T18:30:00+05:30",
+   "pointsarr": "",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "update_project",
+  "name": "Update project",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/",
+  "scope": "ZohoSprints.projects.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "status",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "projgroup",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "owner",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "projectlayoutid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-20]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Online Shopping - Demo Project",
+   "desc": "",
+   "owner": "579000000002003",
+   "projgroup": "579000000002033",
+   "itemlayoutid": "1026000000026003",
+   "epiclayoutid": "1026000000026005",
+   "meetinglayoutid": "1026000000026007",
+   "projectlayoutid": "1026000000026007",
+   "prefix": "SP",
+   "estimationtype": "0",
+   "startdate": "2017-07-31T18:30:00+05:30",
+   "enddate": "2017-11-29T18:30:00+05:30",
+   "pointsarr": "",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "delete_project",
+  "name": "Delete project",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/",
+  "scope": "ZohoSprints.projects.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_epics",
+  "name": "Get epics",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/epic/",
+  "scope": "ZohoSprints.epic.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "viewtype",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_epic_details",
+  "name": "Get epic details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/",
+  "scope": "ZohoSprints.epic.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "get_associated_sprints",
+  "name": "Get associated sprints",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/sprints/",
+  "scope": "ZohoSprints.epic.READ",
+  "params": [
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_associated_items",
+  "name": "Get associated items",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "I-epic",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "queryType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "jsontmpl",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10",
+   "filter": "{\"I-epic\":[\"1026000000270011\"],\"queryType\":1,\"jsontmpl\":\"item_default\"}"
+  }
+ },
+ {
+  "id": "create_epic",
+  "name": "Create epic",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/epic/",
+  "scope": "ZohoSprints.epic.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "desc",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "owner",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-20]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "associate_items_with_epic",
+  "name": "Associate items with epic",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/associate/",
+  "scope": "ZohoSprints.epic.UPDATE",
+  "params": [
+   {
+    "name": "epicid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "rootitemidarr",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "epicid": "1736000000015103",
+   "rootitemidarr": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]"
+  }
+ },
+ {
+  "id": "update_epic",
+  "name": "Update epic",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/",
+  "scope": "ZohoSprints.epic.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "desc",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "owner",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-20]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "delete_epic",
+  "name": "Delete epic",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/",
+  "scope": "ZohoSprints.epic.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_sprints",
+  "name": "Get sprints",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/",
+  "scope": "ZohoSprints.sprints.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "100",
+   "type": "[2]"
+  }
+ },
+ {
+  "id": "get_sprint_details",
+  "name": "Get sprint details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/",
+  "scope": "ZohoSprints.sprints.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "get_sprint_comments",
+  "name": "Get sprint comments",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{sprintId}/notes/",
+  "scope": "ZohoSprints.comments.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "20"
+  }
+ },
+ {
+  "id": "create_sprint",
+  "name": "Create sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/",
+  "scope": "ZohoSprints.sprints.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "scrummaster",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Payments",
+   "description": "Transaction Details",
+   "startdate": "2017-10-04T00:00:00+05:30",
+   "enddate": "2017-10-20T00:00:00+05:30",
+   "scrummaster": "579000000002003",
+   "users": "[\"579000000002003\",\"579000000004001\",\"579000000025015\"]"
+  }
+ },
+ {
+  "id": "add_sprint_comment",
+  "name": "Add sprint comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{sprintId}/notes/",
+  "scope": "ZohoSprints.comments.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "addnotes",
+   "name": "Check this issue and fix ASAP in this sprint"
+  }
+ },
+ {
+  "id": "update_sprint",
+  "name": "Update sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "scrummaster",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Payments",
+   "description": "Transaction Details",
+   "startdate": "2017-10-04T00:00:00+05:30",
+   "enddate": "2017-10-21T00:00:00+05:30",
+   "scrummaster": "579000000002003"
+  }
+ },
+ {
+  "id": "update_sprint_comment",
+  "name": "Update sprint comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{sprintId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "updatenotes",
+   "name": "Check this bug and fix ASAP in this sprint"
+  }
+ },
+ {
+  "id": "start_sprint",
+  "name": "Start sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/start/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "complete_sprint",
+  "name": "Complete sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/complete/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "complete"
+  }
+ },
+ {
+  "id": "cancel_sprint",
+  "name": "Cancel sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/cancel/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "cancel"
+  }
+ },
+ {
+  "id": "replan_sprint",
+  "name": "Replan sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/replan/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "reopen_sprint",
+  "name": "Reopen sprint",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/reopen/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_sprint",
+  "name": "Delete sprint",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/",
+  "scope": "ZohoSprints.sprints.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_sprint_comment",
+  "name": "Delete sprint comment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{sprintId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_items",
+  "name": "Get items",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "subitem",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "searchby",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "filter",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "queryType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "jsontmpl",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "I-owner",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-statustype",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-status",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-startdate",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-enddate",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-duration",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-points",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-priority",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-type",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-basetype",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-links",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-epic",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-epictype",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-tags",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-tagclusters",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-release",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-usergroupids",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-shareitem",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-vote",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "I-block",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "I-createdby",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-createdon",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-completedby",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-completedon",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-modifiedon",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-addedvia",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_PKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_RADIO[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_USERPKL[1-50]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_MULTIUSERPKL[1-50]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_BOOLEAN[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_DATE[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_DATETIME[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_MEETING[1-5]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_RELEASE[1-5]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_EPIC[1-5]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_PROJECT[1-5]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "I-UDF_SPRINT[1-5]",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "2"
+  }
+ },
+ {
+  "id": "get_item_details",
+  "name": "Get item details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "get_item_activity",
+  "name": "Get item activity",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/activity/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_multiple_item_details",
+  "name": "Get multiple item details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/item/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "itemidarr",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "itemnoarr",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "multipledetails"
+  }
+ },
+ {
+  "id": "get_subitem_details",
+  "name": "Get subitem details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{subitemId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "get_item_comments",
+  "name": "Get item comments",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{itemId}/notes/",
+  "scope": "ZohoSprints.comments.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_linked_items",
+  "name": "Get linked items",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/linkitem/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data"
+  }
+ },
+ {
+  "id": "get_item_timer",
+  "name": "Get item timer",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/timer/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "itemIdArr",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "itemtimer",
+   "itemIdArr": "[\"1549000000009103\"]"
+  }
+ },
+ {
+  "id": "get_tags_associated_with_item",
+  "name": "Get tags associated with item",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/tags/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "itemassociatedtagIds"
+  }
+ },
+ {
+  "id": "get_item_followers",
+  "name": "Get item followers",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/followers/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "getfollowers"
+  }
+ },
+ {
+  "id": "get_item_reminder",
+  "name": "Get item reminder",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/reminder/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "filter",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "statusType",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10",
+   "filter": "{\"statusType\":[0]}"
+  }
+ },
+ {
+  "id": "create_item",
+  "name": "Create item",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/",
+  "scope": "ZohoSprints.items.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "projitemtypeid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "projpriorityid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "statusid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "epicid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "point",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Pay Now functionality not working",
+   "projitemtypeid": "579000000062019",
+   "projpriorityid": "579000000062021",
+   "users": "[\"579000000004001\"]",
+   "description": "",
+   "point": "5",
+   "startdate": "2017-11-05T11:38:00+05:30",
+   "enddate": "2017-11-22T16:30:00+05:30",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "create_subitem",
+  "name": "Create subitem",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/subitem/",
+  "scope": "ZohoSprints.items.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "projitemtypeid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "projpriorityid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "epicid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "point",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Pay Now functionality not working",
+   "projitemtypeid": "579000000062019",
+   "projpriorityid": "579000000062021",
+   "users": "[\"579000000004001\"]",
+   "description": "",
+   "point": "5",
+   "startdate": "2017-11-05T11:38:00+05:30",
+   "enddate": "2017-11-22T16:30:00+05:30"
+  }
+ },
+ {
+  "id": "add_item_attachments",
+  "name": "Add item attachments",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/attachments/",
+  "scope": "ZohoSprints.items.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "uploadfile",
+    "type": "File",
+    "required": true
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "add_item_comment",
+  "name": "Add item comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{itemId}/notes/",
+  "scope": "ZohoSprints.comments.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "addnotes",
+   "name": "Check this issue and fix ASAP in this sprint"
+  }
+ },
+ {
+  "id": "add_item_reminder",
+  "name": "Add item reminder",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/reminder/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "itemreminder",
+    "type": "JSONObject",
+    "required": true
+   },
+   {
+    "name": "reminderType",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "reminderStartTime",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "remindEvery",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "noofOccurrence",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "frequencyType",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "remindgap",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "remindgapFType",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "repeatOn",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "itemreminder": "{'reminderType':3,'reminderStartTime':'2022-04-02T18:30:00.000Z','remindEvery':'"
+  }
+ },
+ {
+  "id": "clone_item",
+  "name": "Clone item",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/",
+  "scope": "ZohoSprints.items.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "needclitems",
+    "type": "Boolean",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "clone"
+  }
+ },
+ {
+  "id": "link_items",
+  "name": "Link items",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/linkitem/",
+  "scope": "ZohoSprints.items.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "linkitemobj",
+    "type": "JSONObject",
+    "required": true
+   },
+   {
+    "name": "directlink",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "backlink",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "linktosprintid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "linktoprojectid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "linktypeid",
+    "type": "Long",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "linkitems"
+  }
+ },
+ {
+  "id": "update_item",
+  "name": "Update item",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "projitemtypeid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "projpriorityid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "epicid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "statusid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "chkdependent",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "point",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "newusers",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "delusers",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Pay Now functionality not working",
+   "projitemtypeid": "579000000062019",
+   "projpriorityid": "579000000062021",
+   "description": "",
+   "point": "5",
+   "startdate": "2017-11-05T09:00:00+05:30",
+   "enddate": "2017-11-06T16:30:00+05:30",
+   "newusers": "[\"579000000002003\"]",
+   "delusers": "[\"579000000004001\"]",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "update_item_comment",
+  "name": "Update item comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{itemId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "name": "Check this bug and fix ASAP in this sprint"
+  }
+ },
+ {
+  "id": "update_item_reminder",
+  "name": "Update item reminder",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/reminder/{reminderId}/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "itemreminder",
+    "type": "JSONObject",
+    "required": true
+   },
+   {
+    "name": "reminderType",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "reminderStartTime",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "remindEvery",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "noofOccurrence",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "frequencyType",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "remindgap",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "remindgapFType",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "repeatOn",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "itemreminder": "{'reminderType':3,'reminderStartTime':'2022-04-02T18:30:00.000Z','remindEvery':'"
+  }
+ },
+ {
+  "id": "move_item",
+  "name": "Move item",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/bulkupdate/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "itemidarr",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "tosprintid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "toprojectid",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "moveitem",
+   "tosprintid": "1736000000015069",
+   "toprojectid": "1736000000015031",
+   "itemidarr": "[\"1736000000003117\"]"
+  }
+ },
+ {
+  "id": "update_items_linked",
+  "name": "Update items linked",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/linkitem/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "destitemid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "srcitemid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "linktosprintid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "linktoprojectid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "linktypeid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "oldlinktypeid",
+    "type": "Long",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "editlinkitem",
+   "linktypeid": "1026000000064003",
+   "oldlinktypeid": "1026000000065053",
+   "linktosprintid": "1026000000055001",
+   "linktoprojectid": "1026000000003053",
+   "srcitemid": "1026000000065141"
+  }
+ },
+ {
+  "id": "associate_or_update_item_tag",
+  "name": "Associate or update item tag",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/tags/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "newtags",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "reassociate",
+    "type": "Boolean",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "associateupdate",
+   "reassociate": "true",
+   "newtags": "['8591000000074097']"
+  }
+ },
+ {
+  "id": "add_or_remove_item_followers",
+  "name": "Add or remove item followers",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/followers/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "newusers",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "delusers",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "updatefollowers",
+   "newusers": "['8591000000074097']",
+   "delusers": "['8591000000075090']"
+  }
+ },
+ {
+  "id": "delete_item",
+  "name": "Delete item",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/",
+  "scope": "ZohoSprints.items.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_item_attachment",
+  "name": "Delete item attachment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/attachment/",
+  "scope": "ZohoSprints.items.DELETE",
+  "params": [
+   {
+    "name": "docResourceId",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "docResourceId": "a7iyy35552874da084862858e449b9ae58f38"
+  }
+ },
+ {
+  "id": "delete_item_comment",
+  "name": "Delete item comment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{itemId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_item_reminder",
+  "name": "Delete item reminder",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/reminder/{reminderId}/",
+  "scope": "ZohoSprints.items.UPDATE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delink_item",
+  "name": "Delink item",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/linkitem/",
+  "scope": "ZohoSprints.items.DELETE",
+  "params": [
+   {
+    "name": "linktypeid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "linktoprojectid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "destitemid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "srcitemid",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {
+   "linktypeid": "1026000000064007",
+   "linktoprojectid": "1026000000003053",
+   "destitemid": "1026000000003121"
+  }
+ },
+ {
+  "id": "get_checklist_groups",
+  "name": "Get checklist groups",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "25"
+  }
+ },
+ {
+  "id": "get_checklists",
+  "name": "Get checklists",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/item/{itemId}/clgroup/{clgroupId}/clitem/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50"
+  }
+ },
+ {
+  "id": "change_checklist_status",
+  "name": "Change checklist status",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/{clgroupId}/clitem/{clitemId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "status",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "changestatus",
+   "status": "1"
+  }
+ },
+ {
+  "id": "add_checklist_group",
+  "name": "Add checklist group",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "clgroupname",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "addclgroup",
+   "clgroupname": "integrations"
+  }
+ },
+ {
+  "id": "add_checklist",
+  "name": "Add checklist",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/{clgroupId}/clitem/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "clitemname",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "visibility",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "ownerid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "priority",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "clitemname": "Slack",
+   "visibility": "0",
+   "ownerid": "579000000035098",
+   "priority": "3"
+  }
+ },
+ {
+  "id": "edit_checklist_group",
+  "name": "Edit checklist group",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/{clgroupId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "clgroupname",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "editclgroup",
+   "clgroupname": "integrations"
+  }
+ },
+ {
+  "id": "edit_checklist",
+  "name": "Edit checklist",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/{clgroupId}/clitem/{clitemId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "clitemname",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "togroupid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "visibility",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "ownerid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "priority",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "clitemname": "slack",
+   "visibility": "0",
+   "ownerid": "579000000035098",
+   "priority": "3"
+  }
+ },
+ {
+  "id": "delete_checklist",
+  "name": "Delete checklist",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/{clgroupId}/clitem/{clitemId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_checklist_group",
+  "name": "Delete checklist group",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/clgroup/{clgroupId}/",
+  "scope": "ZohoSprints.items.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_module_placeholders",
+  "name": "Get module placeholders",
+  "method": "GET",
+  "path": "/team/{teamId}/automation/{automationName}/placeholders/",
+  "scope": "ZohoSprints.automation.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "module",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "needmodules",
+    "type": "Boolean",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "module": "0",
+   "needmodules": "true"
+  }
+ },
+ {
+  "id": "get_module_triggers",
+  "name": "Get module triggers",
+  "method": "GET",
+  "path": "/team/{teamId}/automation/",
+  "scope": "ZohoSprints.automation.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "alltriggers"
+  }
+ },
+ {
+  "id": "get_webhooks",
+  "name": "Get webhooks",
+  "method": "GET",
+  "path": "/team/{teamId}/webhooks/",
+  "scope": "ZohoSprints.webhook.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "index": "1",
+   "range": "10",
+   "action": "data"
+  }
+ },
+ {
+  "id": "get_webhook_details",
+  "name": "Get webhook details",
+  "method": "GET",
+  "path": "/team/{teamId}/webhooks/{webhookId}/",
+  "scope": "ZohoSprints.webhook.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "create_webhook",
+  "name": "Create webhook",
+  "method": "POST",
+  "path": "/team/{teamId}/webhooks/",
+  "scope": "ZohoSprints.webhook.CREATE",
+  "params": [
+   {
+    "name": "webhookname",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "webhookurl",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "module",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "predefinedtriggers",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "method",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "requesttype",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "webhookdesc",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "keyvalparams",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "formattedparams",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "customparams",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "customheaders",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "webhookname": "Project create hook",
+   "webhookurl": "https://webhook.site/52362018-1cab-42f2-a079-c9081b7669a6",
+   "predefinedtriggers": "[\"item_create\"]",
+   "webhookdesc": "",
+   "method": "2"
+  }
+ },
+ {
+  "id": "update_webhook",
+  "name": "Update webhook",
+  "method": "POST",
+  "path": "/team/{teamId}/webhooks/{webhookId}/",
+  "scope": "ZohoSprints.webhook.UPDATE",
+  "params": [
+   {
+    "name": "webhookname",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "webhookurl",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "module",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "predefinedtriggers",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "delpredefinedtriggers",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "requesttype",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "method",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "webhookdesc",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "keyvalparams",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "formattedparams",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "customparams",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "customheaders",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "webhookname": "complete item",
+   "webhookurl": "https://webhook.site/52362018-1cab-42f2-a079-c9081b7669a6",
+   "predefinedtriggers": "[\"item_complete\"]",
+   "delpredefinedtriggers": "[\"item_create\"]",
+   "module": "0",
+   "method": "2",
+   "webhookdesc": ""
+  }
+ },
+ {
+  "id": "delete_webhook",
+  "name": "Delete webhook",
+  "method": "DELETE",
+  "path": "/team/{teamId}/webhooks/{webhookId}/",
+  "scope": "ZohoSprints.webhook.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "execute_custom_function",
+  "name": "Execute Custom Function",
+  "method": "POST",
+  "path": "/team/{teamId}/customfunction/{functionId}/execute/",
+  "scope": "ZohoSprints.automation.UPDATE, DRE.dreapi.ALL",
+  "params": [
+   {
+    "name": "arguments",
+    "type": "JSONObject",
+    "required": false
+   }
+  ],
+  "example": {
+   "arguments": "{\"id\":\"2000000004001\"}"
+  }
+ },
+ {
+  "id": "get_meetings",
+  "name": "Get meetings",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/meeting/",
+  "scope": "ZohoSprints.meetings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "viewtype",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "30",
+   "filter": "{\"viewtype\":0}"
+  }
+ },
+ {
+  "id": "get_sprint_meetings",
+  "name": "Get sprint meetings",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/meeting/",
+  "scope": "ZohoSprints.meetings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "viewtype",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "30",
+   "filter": "{\"viewtype\":0}"
+  }
+ },
+ {
+  "id": "get_meeting_details",
+  "name": "Get meeting details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/meeting/{meetingId}/",
+  "scope": "ZohoSprints.meetings.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_meeting_comments",
+  "name": "Get meeting comments",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{meetingId}/notes/",
+  "scope": "ZohoSprints.comments.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "add_meeting",
+  "name": "Add meeting",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/meeting/",
+  "scope": "ZohoSprints.meetings.CREATE",
+  "params": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "scheduledon",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "location",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "participants",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "remindbefore",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "alerttype",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "nooftimes",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-20]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "title": " UI Review",
+   "description": "'",
+   "scheduledon": "2017-12-16T16:20:00+05:30",
+   "location": "",
+   "duration": "1h",
+   "participants": "[\"579000000002003\"]",
+   "type": "0",
+   "remindbefore": "0",
+   "alerttype": "0",
+   "nooftimes": "1 ",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "add_meeting_comment",
+  "name": "Add meeting comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{meetingId}/notes/",
+  "scope": "ZohoSprints.comments.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "addnotes",
+   "name": "File all issues."
+  }
+ },
+ {
+  "id": "update_meeting",
+  "name": "Update meeting",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/meeting/{meetingId}/",
+  "scope": "ZohoSprints.meetings.UPDATE",
+  "params": [
+   {
+    "name": "title",
+    "type": "Stirng",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "scheduledon",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "location",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "participants",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "tosprintid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "remindbefore",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "alerttype",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "nooftimes",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-20]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "title": "Ice Breaker",
+   "description": "",
+   "scheduledon": "2017-12-16T16:20:00+05:30",
+   "location": "",
+   "duration": "1h",
+   "participants": "[\"579000000002003\"]",
+   "type": "0",
+   "remindbefore": "0",
+   "alerttype": "0",
+   "nooftimes": "1",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "update_meeting_comment",
+  "name": "Update meeting comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{meetingId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "updatenotes",
+   "name": "Fix all issues"
+  }
+ },
+ {
+  "id": "delete_meeting",
+  "name": "Delete meeting",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{backlogId|sprintId}/meeting/{meetingId}/",
+  "scope": "ZohoSprints.meetings.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_meeting_comment",
+  "name": "Delete meeting comment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{meetingId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_item_types",
+  "name": "Get item types",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/itemtype/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50"
+  }
+ },
+ {
+  "id": "get_priority_types",
+  "name": "Get priority types",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/priority/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_item_status",
+  "name": "Get item status",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/itemstatus/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50"
+  }
+ },
+ {
+  "id": "create_item_status",
+  "name": "Create item status",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/itemstatus/",
+  "scope": "ZohoSprints.projectitemstatus.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "addnextto",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Not an issue",
+   "type": "2'",
+   "color": "#3CB371"
+  }
+ },
+ {
+  "id": "update_item_status",
+  "name": "Update item status",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/itemstatus/{statusId}/",
+  "scope": "ZohoSprints.projectitemstatus.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Not an issue",
+   "type": "1"
+  }
+ },
+ {
+  "id": "delete_item_status",
+  "name": "Delete item status",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/itemstatus/{statusId}/",
+  "scope": "ZohoSprints.projectitemstatus.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_log_hours",
+  "name": "Get log hours",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/",
+  "scope": "ZohoSprints.timesheets.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "listviewtype",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "logtypes",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10",
+   "listviewtype": "1",
+   "logtypes": "[0]"
+  }
+ },
+ {
+  "id": "add_item_log_hours",
+  "name": "Add item log hours",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/item/{itemId}/timesheet/",
+  "scope": "ZohoSprints.timesheets.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "date",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "notes",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "isbillable",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "additemlog",
+   "duration": "1h",
+   "date": "2017-12-20T00:00:00+05:30",
+   "notes": "",
+   "users": "579000000002003",
+   "isbillable": "0"
+  }
+ },
+ {
+  "id": "add_general_log_hours",
+  "name": "Add general log hours",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/loghours/",
+  "scope": "ZohoSprints.timesheets.CREATE",
+  "params": [
+   {
+    "name": "logtitle",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "date",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "notes",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "isbillable",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "logtitle": "General log",
+   "duration": "1h",
+   "date": "2017-12-20T00:00:00+05:30",
+   "notes": "",
+   "users": "579000000002003",
+   "isbillable": "0"
+  }
+ },
+ {
+  "id": "update_log_hours",
+  "name": "Update log hours",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/{logId}/",
+  "scope": "ZohoSprints.timesheets.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "duration",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "date",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "notes",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "isbillable",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "approvetype",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "updatelog",
+   "duration": "2h",
+   "date": "2017-12-20T00:00:00+05:30",
+   "notes": "",
+   "users": "579000000002003",
+   "isbillable": "0",
+   "approvetype": "2"
+  }
+ },
+ {
+  "id": "approve_log_hours",
+  "name": "Approve log hours",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/",
+  "scope": "ZohoSprints.timesheets.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "isapproved",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "logidarr",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "rejectnotes",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "approvelogs",
+   "logidarr": "[\"579000000128433\"]",
+   "isapproved": "true"
+  }
+ },
+ {
+  "id": "update_billing_status",
+  "name": "Update billing status",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/",
+  "scope": "ZohoSprints.timesheets.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "isbillable",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "logidarr",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "updatebillingstatus",
+   "logidarr": "[\"579000000128433\"]",
+   "isbillable": "1"
+  }
+ },
+ {
+  "id": "delete_log_hours",
+  "name": "Delete log hours",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/",
+  "scope": "ZohoSprints.timesheets.DELETE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "logidarr",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "deletelogs",
+   "logidarr": "[\"579000000128433\"]"
+  }
+ },
+ {
+  "id": "get_release_stages",
+  "name": "Get release stages",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/releasestatus/",
+  "scope": "ZohoSprints.release.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "stagetype",
+    "type": "Boolean",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "25",
+   "stagetype": "false"
+  }
+ },
+ {
+  "id": "get_releases",
+  "name": "Get releases",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/release/",
+  "scope": "ZohoSprints.release.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "stagetype",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "150"
+  }
+ },
+ {
+  "id": "get_release_details",
+  "name": "Get release details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/",
+  "scope": "ZohoSprints.release.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data"
+  }
+ },
+ {
+  "id": "create_release",
+  "name": "Create release",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/release/",
+  "scope": "ZohoSprints.release.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "goal",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "statusId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "ownerIds",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "create_release_stage",
+  "name": "Create release stage",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/releasestatus/",
+  "scope": "ZohoSprints.release.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   },
+   {
+    "name": "prevstatusid",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "create",
+   "name": "Revise",
+   "type": "0",
+   "color": "#87c35f",
+   "prevstatusid": "3000000000837"
+  }
+ },
+ {
+  "id": "associate_items_with_release",
+  "name": "Associate items with release",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/item/associate/",
+  "scope": "ZohoSprints.release.UPDATE",
+  "params": [
+   {
+    "name": "sprintid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "rootitemidarr",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "sprintid": "2000000000915",
+   "rootitemidarr": "['2000000000945']"
+  }
+ },
+ {
+  "id": "update_release",
+  "name": "Update release",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/update/",
+  "scope": "ZohoSprints.release.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "goal",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "startdate",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "enddate",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "statusId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "ownerIds",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_release_stage",
+  "name": "Update release stage",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/releasestatus/{releasestatusId}/",
+  "scope": "ZohoSprints.release.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "color",
+    "type": "Colorcode",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "On Hold"
+  }
+ },
+ {
+  "id": "delete_release",
+  "name": "Delete release",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/",
+  "scope": "ZohoSprints.release.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_release_stage",
+  "name": "Delete release stage",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/releasestatus/{releasestatusId}/",
+  "scope": "ZohoSprints.release.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_workspace_users",
+  "name": "Get workspace users",
+  "method": "GET",
+  "path": "/team/{teamId}/users/",
+  "scope": "ZohoSprints.teamusers.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "100",
+   "type": "1"
+  }
+ },
+ {
+  "id": "get_project_users",
+  "name": "Get project users",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/users/",
+  "scope": "ZohoSprints.projectusers.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "100",
+   "type": "1"
+  }
+ },
+ {
+  "id": "get_sprint_users",
+  "name": "Get sprint users",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/users/",
+  "scope": "ZohoSprints.sprints.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "alldata"
+  }
+ },
+ {
+  "id": "add_workspace_users",
+  "name": "Add workspace users",
+  "method": "POST",
+  "path": "/team/{teamId}/users/",
+  "scope": "ZohoSprints.teamusers.CREATE",
+  "params": [
+   {
+    "name": "users",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "EMAILID",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "profileId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "roleId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "projids",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "users": "[{\"roleId\":\"4801000000003083\",\"EMAILID\":\"g*******re.d@zohocorp.com\",\"profileId\":",
+   "projids": "[\"579000000062001\"]"
+  }
+ },
+ {
+  "id": "add_project_users",
+  "name": "Add project users",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/users/",
+  "scope": "ZohoSprints.projectusers.CREATE",
+  "params": [
+   {
+    "name": "newusers",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "EMAILID",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "profileId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "roleId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "oldusers",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "newusers": "[{\"roleId\":\"4801000000003083\",\"EMAILID\":\"g*******re.d@zohocorp.com\",\"profileId\":"
+  }
+ },
+ {
+  "id": "add_sprint_users",
+  "name": "Add sprint users",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/users/",
+  "scope": "ZohoSprints.sprints.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "users",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "adduser",
+   "users": "[\"579000000106001\"]"
+  }
+ },
+ {
+  "id": "update_user_role",
+  "name": "Update user role",
+  "method": "POST",
+  "path": "/team/{teamId}/users/{userId}/",
+  "scope": "ZohoSprints.teamusers.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "roleid",
+    "type": "long",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "role",
+   "roleid": "4801000000003083"
+  }
+ },
+ {
+  "id": "delete_workspace_user",
+  "name": "Delete workspace user",
+  "method": "DELETE",
+  "path": "/team/{teamId}/users/{userId}/",
+  "scope": "ZohoSprints.teamusers.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_project_user",
+  "name": "Delete project user",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/users/{userId}/",
+  "scope": "ZohoSprints.projectusers.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_sprint_user",
+  "name": "Delete sprint user",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/users/{userId}/",
+  "scope": "ZohoSprints.sprints.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_custom_layouts",
+  "name": "Get custom layouts",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/customization/modules/{moduleId}/layout/",
+  "scope": "ZohoSprints.settings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_custom_fields",
+  "name": "Get custom fields",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/customization/modules/{moduleId}/fields/",
+  "scope": "ZohoSprints.settings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data"
+  }
+ },
+ {
+  "id": "get_layout_fields",
+  "name": "Get layout fields",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/customization/modules/{moduleId}/layout/{layoutId}/",
+  "scope": "ZohoSprints.settings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "formfields"
+  }
+ },
+ {
+  "id": "get_custom_fields_in_a_project",
+  "name": "Get custom fields in a project",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/",
+  "scope": "ZohoSprints.projects.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "formfields"
+  }
+ },
+ {
+  "id": "execute_extension_functions",
+  "name": "Execute extension functions",
+  "method": "POST",
+  "path": "/team/{teamId}/extensions/{extensionId}/functions",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [
+   {
+    "name": "functionUuid",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "version",
+    "type": "Number",
+    "required": true
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "get_okr_statuses",
+  "name": "Get OKR statuses",
+  "method": "GET",
+  "path": "/team/{teamId}/okrsettings/status/",
+  "scope": "ZohoSprints.okr.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_objective_key_result",
+  "name": "Get Objective/Key Result",
+  "method": "GET",
+  "path": "/team/{teamId}/okrs/{okrId}/",
+  "scope": "ZohoSprints.okr.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "create_root_objective",
+  "name": "Create Root Objective",
+  "method": "POST",
+  "path": "/team/{teamId}/okrs/",
+  "scope": "ZohoSprints.okr.CREATE",
+  "params": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "ownerId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "startDate",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "endDate",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "statusId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "addedUserGroups",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "addedAssignees",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "create_child_objective_key_result",
+  "name": "Create child Objective/Key Result",
+  "method": "POST",
+  "path": "/team/{teamId}/okrs/{okrId}/okrs/",
+  "scope": "ZohoSprints.okr.CREATE",
+  "params": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "ownerId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "startDate",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "endDate",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "statusId",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "valueUnit",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "initialValue",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "finalValue",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "currentValue",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "hasParentContribution",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "addedUserGroups",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "addedAssignees",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_objective_key_result",
+  "name": "Update Objective/Key Result",
+  "method": "PATCH",
+  "path": "/team/{teamId}/okrs/{okrId}/",
+  "scope": "ZohoSprints.okr.UPDATE",
+  "params": [
+   {
+    "name": "title",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "ownerId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "startDate",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "endDate",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "statusId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "valueUnit",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "initialValue",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "finalValue",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "currentValue",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "hasParentContribution",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "addedUserGroups",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "addedAssignees",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "removedUserGroups",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "removedAssignees",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "delete_objective_key_result",
+  "name": "Delete Objective/Key Result",
+  "method": "DELETE",
+  "path": "/team/{teamId}/okrs/{okrId}/",
+  "scope": "ZohoSprints.okr.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_expense_categories",
+  "name": "Get expense categories",
+  "method": "GET",
+  "path": "/team/{teamId}/expensecategories/",
+  "scope": "ZohoSprints.expense.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_expenses",
+  "name": "Get expenses",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/",
+  "scope": "ZohoSprints.expense.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "expensetype",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "EX-category",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "EX-sprintids",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "EX-release",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "queryType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "jsontmpl",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50",
+   "expensetype": "0",
+   "searchvalue": "Monthly",
+   "filter": "{\"EX-category\":[\"1000000006637\"],\"EX-sprintids\":[\"1000000007228\",\"1000000007227\""
+  }
+ },
+ {
+  "id": "get_expense_details",
+  "name": "Get expense details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/{expenseId}/",
+  "scope": "ZohoSprints.expense.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "create_expense",
+  "name": "Create expense",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/",
+  "scope": "ZohoSprints.expense.CREATE",
+  "params": [
+   {
+    "name": "data",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "expensedate",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "categoryidorname",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "usergroupid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "ownerid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "amount",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "sprintid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "releaseid",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "create_recurring_expense",
+  "name": "Create recurring expense",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/action/schedule/",
+  "scope": "ZohoSprints.expense.CREATE",
+  "params": [
+   {
+    "name": "data",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "categoryidorname",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "usergroupid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "ownerid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "amount",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "sprintid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "releaseid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "isautoapproved",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "scheduleconfig",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "frequencyType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "reminderStartTime",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "time",
+    "type": "timeformat",
+    "required": false
+   },
+   {
+    "name": "noofOccurrence",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "remindEvery",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "dayofweek",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "dayofmonth",
+    "type": "Int or String",
+    "required": false
+   },
+   {
+    "name": "weekofmonth",
+    "type": "Int or String",
+    "required": false
+   },
+   {
+    "name": "monthofyear",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_expense",
+  "name": "Update expense",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/{expenseId}/",
+  "scope": "ZohoSprints.expense.UPDATE",
+  "params": [
+   {
+    "name": "data",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "expensedate",
+    "type": "dateformat",
+    "required": true
+   },
+   {
+    "name": "categoryidorname",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "usergroupid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "ownerid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "amount",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "sprintid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "releaseid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "scheduleconfig",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "frequencyType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "reminderStartTime",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "time",
+    "type": "timeformat",
+    "required": false
+   },
+   {
+    "name": "noofOccurrence",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "remindEvery",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "dayofweek",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "dayofmonth",
+    "type": "Int or String",
+    "required": false
+   },
+   {
+    "name": "weekofmonth",
+    "type": "Int or String",
+    "required": false
+   },
+   {
+    "name": "monthofyear",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "approve_expenses",
+  "name": "Approve expenses",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/action/approve/",
+  "scope": "ZohoSprints.expense.UPDATE",
+  "params": [
+   {
+    "name": "expenseids",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "isapproved",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "rejectnotes",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "stop_recurring_expenses",
+  "name": "Stop recurring Expenses",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/action/cancelrecurrence/",
+  "scope": "ZohoSprints.expense.UPDATE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_expenses",
+  "name": "Delete expenses",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/",
+  "scope": "ZohoSprints.expense.DELETE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "expenseids",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "bulkdelete"
+  }
+ },
+ {
+  "id": "get_expense_attachments",
+  "name": "Get expense attachments",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/{expenseId}/attachments/",
+  "scope": "ZohoSprints.expense.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "get"
+  }
+ },
+ {
+  "id": "add_expense_attachments",
+  "name": "Add expense attachments",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/{expenseId}/attachments/",
+  "scope": "ZohoSprints.expense.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "uploadfile",
+    "type": "File",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "upload"
+  }
+ },
+ {
+  "id": "delete_an_expense_attachment",
+  "name": "Delete an expense attachment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/expenses/{expenseId}/attachments/",
+  "scope": "ZohoSprints.expense.DELETE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "docResourceId",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "remove",
+   "docResourceId": "a7iyy35552874da084862858e449b9ae58f38"
+  }
+ },
+ {
+  "id": "get_expense_comments",
+  "name": "Get expense comments",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{expenseId}/notes/",
+  "scope": "ZohoSprints.comments.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "add_expense_comment",
+  "name": "Add expense comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{expenseId}/notes/",
+  "scope": "ZohoSprints.comments.CREATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "addnotes",
+   "name": "Flight ticket for conference"
+  }
+ },
+ {
+  "id": "update_expense_comment",
+  "name": "Update expense comment",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{expenseId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.UPDATE",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "name": "Travel cost to the airport"
+  }
+ },
+ {
+  "id": "delete_expense_comment",
+  "name": "Delete expense comment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{expenseId}/notes/{notesId}/",
+  "scope": "ZohoSprints.comments.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_modules",
+  "name": "Get modules",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/customization/modules/",
+  "scope": "ZohoSprints.settings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50"
+  }
+ },
+ {
+  "id": "get_custom_module_record_status",
+  "name": "Get custom module record status",
+  "method": "GET",
+  "path": "/team/{teamId}/modules/{moduleId}/layout/{layoutId}/entity/status/",
+  "scope": "ZohoSprints.settings.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "50"
+  }
+ },
+ {
+  "id": "get_custom_module_records_of_global_scope",
+  "name": "Get custom module records of global scope",
+  "method": "GET",
+  "path": "/team/{teamId}/modules/{moduleId}/portfolioview/",
+  "scope": "ZohoSprints.custommodulerecords.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "searchby",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_custom_module_records_of_project_scope",
+  "name": "Get custom module records of project scope",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/portfolioview/",
+  "scope": "ZohoSprints.custommodulerecords.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "range",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "searchby",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "searchvalue",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "action": "data",
+   "index": "1",
+   "range": "10"
+  }
+ },
+ {
+  "id": "get_custom_module_record_details_of_global_scope",
+  "name": "Get custom module record details of global scope",
+  "method": "GET",
+  "path": "/team/{teamId}/modules/{moduleId}/entity/{entityId}/",
+  "scope": "ZohoSprints.custommodulerecords.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "get_custom_module_record_details_of_project_scope",
+  "name": "Get custom module record details of project scope",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{entityId}/",
+  "scope": "ZohoSprints.custommodulerecords.READ",
+  "params": [
+   {
+    "name": "action",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "action": "details"
+  }
+ },
+ {
+  "id": "add_custom_module_record_of_global_scope",
+  "name": "Add custom module record of global scope",
+  "method": "POST",
+  "path": "/team/{teamId}/modules/{moduleId}/entity/",
+  "scope": "ZohoSprints.custommodulerecords.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "statusid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "projectid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "owners",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "tagids",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Sample Record",
+   "owners": "[\"579000000004001\"]",
+   "description": "",
+   "projectid": "6525252623925",
+   "statusid": "65253523623923",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "add_custom_module_record_of_project_scope",
+  "name": "Add custom module record of project scope",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/",
+  "scope": "ZohoSprints.custommodulerecords.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "statusid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "owners",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "tagids",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Sample Record",
+   "owners": "[\"579000000004001\"]",
+   "description": "",
+   "statusid": "65253523623923",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "associate_custom_module_record",
+  "name": "Associate custom module record",
+  "method": "POST",
+  "path": "/zsapi/team/{teamId}/projects/{projectId}/modules/{moduleId}/entities/action/associate/",
+  "scope": "ZohoSprints.custommodulerecords.UPDATE",
+  "params": [
+   {
+    "name": "toprojectid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "entityidarr",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "toprojectid": "65253523623923",
+   "entityidarr": "[\"579000000004001\"]"
+  }
+ },
+ {
+  "id": "update_custom_module_record_of_global_scope",
+  "name": "Update custom module record of global scope",
+  "method": "POST",
+  "path": "/team/{teamId}/modules/{moduleId}/entity/{entityId}/",
+  "scope": "ZohoSprints.custommodulerecords.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "statusid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "toprojectid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "owners",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Sample Record",
+   "owners": "[\"579000000004001\"]",
+   "description": "",
+   "statusid": "65253523623923",
+   "toprojectid": "65253523623923",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "update_custom_module_record_of_project_scope",
+  "name": "Update custom module record of project scope",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{entityId}/",
+  "scope": "ZohoSprints.custommodulerecords.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "statusid",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "owners",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_CHAR[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_DATE[1-10]",
+    "type": "dateformat",
+    "required": false
+   },
+   {
+    "name": "UDF_TEXT[1-50]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_LONG[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_PKL[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RADIO[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_RTEXT[1-20]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_MULTIPKL[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_CHKBOX[1-10]",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "UDF_DOUBLE[1-10]",
+    "type": "Float",
+    "required": false
+   },
+   {
+    "name": "UDF_URI[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_EMAIL[1-10]",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "UDF_BOOLEAN[1-10]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_USERPKL[1-50]",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "UDF_DATETIME[1-10]",
+    "type": "dateformat",
+    "required": false
+   }
+  ],
+  "example": {
+   "name": "Sample Record",
+   "owners": "[\"579000000004001\"]",
+   "description": "",
+   "statusid": "65253523623923",
+   "UDF_CHAR1": "Sample text",
+   "UDF_DATE1": "2017-11-22T16:30:00+05:30",
+   "UDF_DATETIME1": "2017-11-22T16:30:00+05:30",
+   "UDF_TEXT1": "Text area content",
+   "UDF_LONG1": "1",
+   "UDF_PKL1": "2000000009049",
+   "UDF_RADIO1": "2000000009057",
+   "UDF_MULTIPKL1": "[\"1736000000003109\",\"1736000000003111\",\"1736000000003113\"]",
+   "UDF_CHKBOX1": "[\"2000000009069\"]",
+   "UDF_DOUBLE1": "0.1",
+   "UDF_URI1": "https://www.google.com",
+   "UDF_EMAIL1": "nicholas@zylker.com",
+   "UDF_BOOLEAN1": "2000000009075",
+   "UDF_USERPKL1": "2000000009075"
+  }
+ },
+ {
+  "id": "delete_custom_module_record_of_global_scope",
+  "name": "Delete custom module record of global scope",
+  "method": "DELETE",
+  "path": "/team/{teamId}/modules/{moduleId}/entity/{entityId}/",
+  "scope": "ZohoSprints.custommodulerecords.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "delete_custom_module_record_of_project_scope",
+  "name": "Delete custom module record of project scope",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/modules/{moduleId}/entity/{entityId}/",
+  "scope": "ZohoSprints.custommodulerecords.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_folders",
+  "name": "Get test folders",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/folders/",
+  "scope": "ZohoSprints.testfolders.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "create_test_folder",
+  "name": "Create test folder",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/folders/",
+  "scope": "ZohoSprints.testfolders.CREATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "parentId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "before",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "after",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_test_folder",
+  "name": "Update test folder",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/folders/{folderId}/",
+  "scope": "ZohoSprints.testfolders.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "delete_test_folder",
+  "name": "Delete test folder",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/folders/{folderId}/",
+  "scope": "ZohoSprints.testfolders.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_priorities",
+  "name": "Get test priorities",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/testpriorities/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_types",
+  "name": "Get test types",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/testtypes/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_cases",
+  "name": "Get test cases",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "cursor",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "select",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "filter",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "queryType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "jsontmpl",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "pattern",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "criteria",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "search",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "PRIORITY_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "TYPE_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "FOLDER_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "IS_PUBLISHED",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "CREATED_BY",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "CREATED_ON",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "NAME",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "foldername",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "range": "50",
+   "select": "[\"NAME\",\"UDF_EMAIL1\"]",
+   "filter": "{\"queryType\":1,\"jsontmpl\":\"testcase_default\",\"UDF_PKL1\":[\"2000000009201\"]}"
+  }
+ },
+ {
+  "id": "get_test_case_details",
+  "name": "Get test case details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId|no-testCaseNo}/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_case_version_details",
+  "name": "Get test case version details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId|no-testCaseNo}/version/{versionId|no-versionNo}/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_linked_entities",
+  "name": "Get linked entities",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/linkedentities/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [
+   {
+    "name": "entityModule",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "entityModule": "3"
+  }
+ },
+ {
+  "id": "update_linked_entities",
+  "name": "Update linked entities",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/linkedentities/",
+  "scope": "ZohoSprints.testcases.UPDATE",
+  "params": [
+   {
+    "name": "entityModule",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "addedEntities",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "removedEntities",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {
+   "entityModule": "3",
+   "addedEntities": "[\"579000000062089\",\"579000000062090\"]"
+  }
+ },
+ {
+  "id": "get_test_case_activity",
+  "name": "Get test case activity",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/audit/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "cursor",
+    "type": "Long",
+    "required": false
+   }
+  ],
+  "example": {
+   "range": "50"
+  }
+ },
+ {
+  "id": "get_test_case_attachments",
+  "name": "Get test case attachments",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/attachments/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "create_test_case",
+  "name": "Create test case",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/",
+  "scope": "ZohoSprints.testcases.CREATE",
+  "params": [
+   {
+    "name": "NAME",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "DESCRIPTION",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "PRIORITY_ID",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "TYPE_ID",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "folderid",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "DURATION",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "STEP",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "step",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "expected_result",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "add_test_case_attachments",
+  "name": "Add test case attachments",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/attachments/",
+  "scope": "ZohoSprints.testcases.CREATE",
+  "params": [
+   {
+    "name": "uploadfile",
+    "type": "File",
+    "required": true
+   }
+  ],
+  "example": {
+   "uploadfile": "@filepath/login-validation.png"
+  }
+ },
+ {
+  "id": "update_test_cases",
+  "name": "Update test cases",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/",
+  "scope": "ZohoSprints.testcases.UPDATE",
+  "params": [
+   {
+    "name": "ids",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "updateinfo",
+    "type": "JSONObject",
+    "required": true
+   },
+   {
+    "name": "fieldname",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "value",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "ids": "[\"729458934857293\",\"729458934857294\"]",
+   "updateinfo": "{\"fieldname\":\"UDF_EMAIL1\",\"value\":\"qa@example.com\"}"
+  }
+ },
+ {
+  "id": "update_test_case",
+  "name": "Update test case",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/",
+  "scope": "ZohoSprints.testcases.UPDATE",
+  "params": [
+   {
+    "name": "NAME",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "DESCRIPTION",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "PRIORITY_ID",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "TYPE_ID",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "STEP",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "id",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "step",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "expected_result",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "IS_PUBLISHED",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "DURATION",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "delete_test_cases",
+  "name": "Delete test cases",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/",
+  "scope": "ZohoSprints.testcases.DELETE",
+  "params": [
+   {
+    "name": "ids",
+    "type": "JSONArray",
+    "required": true
+   }
+  ],
+  "example": {
+   "ids": "[\"729458934857293\",\"729458934857294\"]"
+  }
+ },
+ {
+  "id": "delete_test_case_attachment",
+  "name": "Delete test case attachment",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/testcases/{testCaseId}/attachments/",
+  "scope": "ZohoSprints.testcases.DELETE",
+  "params": [
+   {
+    "name": "docResourceId",
+    "type": "String",
+    "required": true
+   }
+  ],
+  "example": {
+   "docResourceId": "a7iyy0b8411efa07e4fad8c1fee29da834648"
+  }
+ },
+ {
+  "id": "get_test_suites",
+  "name": "Get test suites",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testsuites/",
+  "scope": "ZohoSprints.testsuites.READ",
+  "params": [
+   {
+    "name": "next",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "range": "50"
+  }
+ },
+ {
+  "id": "get_test_suite_details",
+  "name": "Get test suite details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testsuites/{testSuiteId|no-testSuiteNo}/",
+  "scope": "ZohoSprints.testsuites.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_suite_cases",
+  "name": "Get suite cases",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testsuites/{testSuiteId}/testcases/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "cursor",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "select",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "filterv2",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "queryType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "jsontmpl",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "search",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "PRIORITY_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "TYPE_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "IS_PUBLISHED",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "CREATED_BY",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "CREATED_ON",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "NAME",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {
+   "range": "50"
+  }
+ },
+ {
+  "id": "create_test_suite",
+  "name": "Create test suite",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/testsuites/",
+  "scope": "ZohoSprints.testsuites.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "addCases",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_test_suite",
+  "name": "Update test suite",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/testsuites/{testSuiteId}/",
+  "scope": "ZohoSprints.testsuites.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "addCases",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "removeCases",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "delete_test_suite",
+  "name": "Delete test suite",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/testsuites/{testSuiteId}/",
+  "scope": "ZohoSprints.testsuites.DELETE",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_runs",
+  "name": "Get test runs",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/",
+  "scope": "ZohoSprints.testruns.READ",
+  "params": [
+   {
+    "name": "type",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "cursor",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "range",
+    "type": "int",
+    "required": false
+   }
+  ],
+  "example": {
+   "type": "1",
+   "filter": "{\"queryType\":1}",
+   "range": "50"
+  }
+ },
+ {
+  "id": "get_test_results",
+  "name": "Get test results",
+  "method": "GET",
+  "path": "/team/{teamId}/settings/testresults/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_run_details",
+  "name": "Get test run details",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/{runId}/",
+  "scope": "ZohoSprints.testruns.READ",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_test_run_cases",
+  "name": "Get test run cases",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/{runId}/testcases/",
+  "scope": "ZohoSprints.testcases.READ",
+  "params": [
+   {
+    "name": "range",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "select",
+    "type": "JSONArray",
+    "required": true
+   },
+   {
+    "name": "cursor",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "filter",
+    "type": "JSONObject",
+    "required": false
+   },
+   {
+    "name": "PRIORITY_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "TYPE_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "RESULT_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "ASSIGNEE",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "FOLDER_ID",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "TESTED_BY",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "CREATED_BY",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "CREATED_ON",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "DURATION",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "queryType",
+    "type": "int",
+    "required": true
+   },
+   {
+    "name": "excludeMappedCases",
+    "type": "Boolean",
+    "required": false
+   }
+  ],
+  "example": {
+   "select": "[\"NAME\",\"RESULT_ID\"]",
+   "filter": "{\"queryType\":1}",
+   "range": "50"
+  }
+ },
+ {
+  "id": "create_test_run",
+  "name": "Create test run",
+  "method": "POST",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/",
+  "scope": "ZohoSprints.testruns.CREATE, ZohoPC.files.ALL",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": true
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "suiteId",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "owner",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "isLocked",
+    "type": "Boolean",
+    "required": true
+   },
+   {
+    "name": "cases",
+    "type": "JSONArray",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_test_run",
+  "name": "Update test run",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/{runId}/",
+  "scope": "ZohoSprints.testruns.UPDATE",
+  "params": [
+   {
+    "name": "name",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "description",
+    "type": "String",
+    "required": false
+   },
+   {
+    "name": "owner",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "isLocked",
+    "type": "Boolean",
+    "required": false
+   },
+   {
+    "name": "type",
+    "type": "int",
+    "required": false
+   },
+   {
+    "name": "cases",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "isDisassociateRequest",
+    "type": "Boolean",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "update_test_execution",
+  "name": "Update test execution",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/{runId}/testcases/{testCaseId}/",
+  "scope": "ZohoSprints.testruns.UPDATE",
+  "params": [
+   {
+    "name": "RESULT_ID",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "ASSIGNEE",
+    "type": "Long",
+    "required": false
+   },
+   {
+    "name": "STEP",
+    "type": "JSONArray",
+    "required": false
+   },
+   {
+    "name": "id",
+    "type": "Long",
+    "required": true
+   },
+   {
+    "name": "actual_result",
+    "type": "String",
+    "required": false
+   }
+  ],
+  "example": {}
+ },
+ {
+  "id": "delete_test_run",
+  "name": "Delete test run",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/testruns/{runId}/",
+  "scope": "ZohoSprints.testruns.DELETE, ZohoPC.files.ALL",
+  "params": [],
+  "example": {}
+ },
+ {
+  "id": "get_extension_project_data",
+  "name": "Get extension project data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_project_data",
+  "name": "Set extension project data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_project_data",
+  "name": "Update extension project data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_project_data",
+  "name": "Delete extension project data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "get_extension_sprint_data",
+  "name": "Get extension sprint data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_sprint_data",
+  "name": "Set extension sprint data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_sprint_data",
+  "name": "Update extension sprint data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_sprint_data",
+  "name": "Delete extension sprint data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/sprints/{sprintId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "get_extension_item_data",
+  "name": "Get extension item data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/item/{itemId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_item_data",
+  "name": "Set extension item data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/item/{itemId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_item_data",
+  "name": "Update extension item data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/item/{itemId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_item_data",
+  "name": "Delete extension item data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/item/{itemId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "get_extension_epic_data",
+  "name": "Get extension epic data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_epic_data",
+  "name": "Set extension epic data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_epic_data",
+  "name": "Update extension epic data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_epic_data",
+  "name": "Delete extension epic data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/epic/{epicId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "get_extension_release_data",
+  "name": "Get extension release data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_release_data",
+  "name": "Set extension release data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_release_data",
+  "name": "Update extension release data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_release_data",
+  "name": "Delete extension release data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/release/{releaseId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "get_extension_timesheet_data",
+  "name": "Get extension timesheet data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/{timesheetId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_timesheet_data",
+  "name": "Set extension timesheet data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/{timesheetId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_timesheet_data",
+  "name": "Update extension timesheet data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/{timesheetId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_timesheet_data",
+  "name": "Delete extension timesheet data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/timesheet/{timesheetId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "get_extension_meeting_data",
+  "name": "Get extension meeting data",
+  "method": "GET",
+  "path": "/team/{teamId}/projects/{projectId}/meeting/{meetingId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.READ",
+  "params": [],
+  "example": {},
+  "json": false
+ },
+ {
+  "id": "set_extension_meeting_data",
+  "name": "Set extension meeting data",
+  "method": "PUT",
+  "path": "/team/{teamId}/projects/{projectId}/meeting/{meetingId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.WRITE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "update_extension_meeting_data",
+  "name": "Update extension meeting data",
+  "method": "PATCH",
+  "path": "/team/{teamId}/projects/{projectId}/meeting/{meetingId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.UPDATE",
+  "params": [],
+  "example": {},
+  "json": true
+ },
+ {
+  "id": "delete_extension_meeting_data",
+  "name": "Delete extension meeting data",
+  "method": "DELETE",
+  "path": "/team/{teamId}/projects/{projectId}/meeting/{meetingId}/extensions/{extensionId}/data",
+  "scope": "ZohoSprints.extensions.DELETE",
+  "params": [],
+  "example": {},
+  "json": false
+ }
+]

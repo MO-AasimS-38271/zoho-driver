@@ -1,0 +1,31 @@
+{
+  "name": "zoho-driver",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server for Zoho Sprints",
+  "bin": {
+    "zoho-login": "server/dist/login.js",
+    "my-team": "server/dist/my-team.js",
+    "zoho-driver": "server/dist/server.js"
+  },
+  "files": [
+    "server/dist",
+    "server/catalog.json",
+    "server/client.json",
+    "commands"
+  ],
+  "scripts": {
+    "prepare": "tsc -p server && chmod +x server/dist/login.js server/dist/my-team.js server/dist/server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "qrcode": "^1.5.4",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.5.0"
+  }
+}

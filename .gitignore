@@ -1,0 +1,6 @@
+node_modules/
+*.tgz
+dist/
+*.json.local
+.env*
+zoho_sprints*.json

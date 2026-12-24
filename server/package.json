@@ -1,0 +1,25 @@
+{
+  "name": "zoho-claude-driver-server",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "build": "tsc && chmod +x dist/login.js dist/my-team.js",
+    "start": "node dist/server.js",
+    "test": "tsc && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "qrcode": "^1.5.4",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.5.0"
+  },
+  "bin": {
+    "zoho-login": "dist/login.js",
+    "my-team": "dist/my-team.js"
+  }
+}
