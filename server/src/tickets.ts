@@ -1,6 +1,6 @@
 import { Field, field, loadFields, ticketValues } from './fields.js';
 import { resolveSprint, Ticket, tickets } from './index.js';
-import { Json, Zoho } from './zoho.js';
+import { Json, Zoho, ZohoLocked } from './zoho.js';
 
 export const ticketNo = (t: string) => t.trim().toUpperCase().replace(/^[A-Z]+-/, '').replace(/^I/, '');
 
@@ -31,6 +31,8 @@ export async function locate(zoho: Zoho, list: string[], sprint?: string): Promi
 
 const names = (zoho: Zoho, ids: string[] = []) => ids.map(i => zoho.users.get(i) ?? i);
 
+const text = (html: unknown) => String(html ?? '').replace(/<[^>]+>/g, ' ').trim();
+
 export async function show(zoho: Zoho, found: Found) {
   const item = await zoho.details(found.sprintId, found.itemId);
   return {
@@ -43,10 +45,68 @@ export async function show(zoho: Zoho, found: Found) {
     raisedBy: names(zoho, [item.createdBy])[0],
     points: item.points,
     ...ticketValues(item, await loadFields(zoho), zoho.users),
-    description: String(item.description ?? '').replace(/<[^>]+>/g, ' ').trim(),
+    description: text(item.description),
     hasAttachments: item.isDocsAdded,
     links: item.UDF_URI1 || undefined,
   };
+}
+
+/** What the bulk request can answer; anything else needs one details read per ticket. */
+const BASIC = ['number', 'title', 'status', 'type', 'sprint', 'assignees', 'raisedby', 'points', 'description', 'hasattachments'];
+/** Tickets whose custom fields are read in one call. */
+const FULL = 50;
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+/** Several tickets: custom fields one by one while Zoho allows it, everything else in bulk. */
+export async function showMany(zoho: Zoho, found: Found[], wanted?: string[]) {
+  const needsCustom = !wanted || wanted.some(w => !BASIC.includes(plain(w)));
+  const rows = new Map<string, Json>();
+  const notes: string[] = [];
+  if (needsCustom) {
+    try {
+      for (const f of found.slice(0, FULL)) rows.set(f.itemId, await show(zoho, f));
+    } catch (e) {
+      if (!(e instanceof ZohoLocked)) throw e;
+      notes.push(e.message);
+    }
+  }
+  const rest = found.filter(f => !rows.has(f.itemId));
+  if (rest.length) {
+    const items = await zoho.detailsMany(rest.map(f => f.itemId));
+    const sprints = new Map((await zoho.sprints()).map(s => [s.id, s.name]));
+    for (const f of rest) {
+      const item = items.get(f.itemId);
+      rows.set(f.itemId, item ? {
+        title: item.itemName,
+        status: item.statusName,
+        type: item.itemTypeName,
+        sprint: sprints.get(f.sprintId) ?? f.sprintId,
+        assignees: names(zoho, item.ownerId),
+        raisedBy: names(zoho, [item.createdBy])[0],
+        points: item.points,
+        description: text(item.description),
+        hasAttachments: item.isDocsAdded,
+      } : { title: f.itemName, error: 'Zoho did not return this ticket' });
+    }
+    if (needsCustom) notes.push(`Custom fields and priority were not read for ${rest.length} of ${found.length} tickets.`);
+  }
+  let tickets = found.map(f => rows.get(f.itemId)!);
+  if (wanted) {
+    const missing = new Set<string>();
+    tickets = found.map((f, i) => {
+      const row = tickets[i];
+      const all: Json = { number: ticketNo(f.itemName.split(' ')[0]), ...row, ...row.filled };
+      const picked: Json = { number: all.number, ...(row.error && { error: row.error }) };
+      for (const w of wanted) {
+        const key = Object.keys(all).find(k => plain(k) === plain(w));
+        if (key) picked[w] = all[key];
+        else missing.add(w);
+      }
+      return picked;
+    });
+    if (missing.size) notes.push(`Empty or not read on some tickets: ${[...missing].join(', ')}.`);
+  }
+  return { tickets, ...(notes.length && { notes }) };
 }
 
 export interface MoveArgs {

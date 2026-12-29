@@ -10,6 +10,14 @@ export const SIGN_IN_FILE = process.env.ZOHO_SIGN_IN_FILE ?? join(DIR, 'zoho_spr
 export const TOKEN_FILE = process.env.ZOHO_TOKEN_FILE ?? join(DIR, 'zoho_sprints_token.json');
 
 export type Json = Record<string, any>;
+
+/** Zoho has refused an endpoint for the whole team, or we are holding back so it does not. */
+export class ZohoLocked extends Error {}
+/** How long a locked endpoint is left alone. Zoho does not say how long its lock lasts. */
+const COOLDOWN = 10 * 60_000;
+/** Ticket-details reads allowed per window; Zoho locked a team after about 300 in quick succession. */
+const BUDGET = 200, WINDOW = 10 * 60_000;
+const gap = () => Number(process.env.ZOHO_DETAIL_GAP_MS ?? 600);
 export type Item = Json & { itemId: string; itemNo: string | number; itemName: string };
 type Fetch = typeof fetch;
 export type Sprint = { active?: boolean; id: string; name: string; state: 'open' | 'closed'; start?: string; end?: string };
@@ -29,6 +37,9 @@ function signInMark(): string | undefined {
 export class Zoho {
   private token?: { value: string; expires: number; of?: string };
   private refreshing?: Promise<string>;
+  private readonly locked = new Map<string, number>();
+  private detailReads: number[] = [];
+  private turn: Promise<unknown> = Promise.resolve();
   /** Every user seen in a reply, id -> display name. */
   readonly users = new Map<string, string>();
   private get team() { return `${API}/team/${workspace().team}`; }
@@ -121,15 +132,36 @@ export class Zoho {
   }
 
   private async send(method: string, url: string, params: Json, headers: Record<string, string>, body?: FormData | string): Promise<Json> {
+    const endpoint = `${method} ${new URL(url).pathname.replace(/\d{6,}/g, '{id}')}`;
+    const until = this.locked.get(endpoint) ?? 0;
+    if (Date.now() < until) throw new ZohoLocked(`Zoho locked this request for the whole team. Not asking again for ${Math.ceil((until - Date.now()) / 60_000)} min.`);
+    if (method === 'GET' && /\/item\/\{id\}\/$/.test(endpoint) && params.action === 'details') await this.pace();
     const query = new URLSearchParams(Object.entries(params).map(([k, v]) => [k, String(v)])).toString();
     const reply = await this.http(query ? `${url}?${query}` : url, { method, headers, body, signal: AbortSignal.timeout(body ? 180_000 : 60_000) });
     const text = await reply.text();
     // The URL can carry the client secret, so it is never put in an error.
+    if (/"code":\s*7602\.1\b/.test(text) && (!reply.ok || /"status":\s*"fail/.test(text))) {
+      this.locked.set(endpoint, Date.now() + COOLDOWN);
+      throw new ZohoLocked('Zoho locked this request for the whole team ("Given URL locked", 7602.1). Stopped; do not retry yet.');
+    }
     if (!reply.ok) {
       const hint = text.includes('oauthscope') ? ' Your sign-in lacks this permission: use the login tool.' : '';
       throw new Error(`Zoho ${method} -> ${reply.status} ${text.slice(0, 300)}${hint}`);
     }
     return text ? JSON.parse(text) : { status: 'success' };
+  }
+
+  /** One details read at a time, spaced out and counted. */
+  private pace(): Promise<void> {
+    const mine = this.turn.then(async () => {
+      this.detailReads = this.detailReads.filter(at => Date.now() - at < WINDOW);
+      if (this.detailReads.length >= BUDGET) throw new ZohoLocked(`Held back: ${BUDGET} ticket-details reads in ${WINDOW / 60_000} min, and more risks a team-wide lock. Try later.`);
+      const wait = (this.detailReads.at(-1) ?? 0) + gap() - Date.now();
+      if (wait > 0) await new Promise(r => setTimeout(r, wait));
+      this.detailReads.push(Date.now());
+    });
+    this.turn = mine.catch(() => {});
+    return mine;
   }
 
   /** Any Sprints endpoint. `path` starts at /team/... ; `file` is sent as the upload. */
@@ -196,6 +228,16 @@ export class Zoho {
   async details(sprint: string, itemId: string): Promise<Json> {
     const data = await this.read(`${this.project}/sprints/${sprint}/item/${itemId}/`, { action: 'details' });
     return data.items[0];
+  }
+
+  /** Many tickets in few requests, by item id. Zoho leaves custom fields and priority out of these. */
+  async detailsMany(itemIds: string[]): Promise<Map<string, Item>> {
+    const found = new Map<string, Item>();
+    for (let at = 0; at < itemIds.length; at += 50) {
+      const data = await this.read(`${this.project}/item/`, { action: 'multipledetails', itemidarr: JSON.stringify(itemIds.slice(at, at + 50)) });
+      for (const item of (data.items ?? []) as Item[]) found.set(String(item.itemId), item);
+    }
+    return found;
   }
 
   /** Returns why Zoho refused, or null. A refused request saves none of its fields, with HTTP 200. */

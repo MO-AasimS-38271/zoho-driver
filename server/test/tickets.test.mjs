@@ -248,3 +248,54 @@ test('current follows the chosen sprint, then the next one named like it', async
   assert.equal(currentSprint(running).id, '1');
   assert.throws(() => currentSprint(running, { id: '9', name: 'Gone Team' }), /no longer running/);
 });
+
+const { fit } = await import('../dist/reply.js');
+const { showMany } = await import('../dist/tickets.js');
+const { ZohoLocked } = await import('../dist/zoho.js');
+process.env.ZOHO_DETAIL_GAP_MS = '0';
+
+test('a large reply drops whole records, stays valid JSON and says where to go on', () => {
+  const items = Array.from({ length: 50 }, (_, i) => ({ itemNo: i + 1, note: 'x'.repeat(100) }));
+  const out = fit({ items, status: 'success', next: false, nextIndex: 61 }, { index: 11, limit: 2000 });
+  assert.ok(out.length <= 2000);
+  const read = JSON.parse(out);
+  assert.equal(read.items.length, read.cut.returned);
+  assert.equal(read.cut.nextIndex, 11 + read.cut.returned);
+  assert.equal(read.nextIndex, read.cut.nextIndex);
+  assert.equal(read.next, true);
+  assert.equal(read.cut.omittedTickets[0], read.cut.returned + 1);
+  assert.doesNotThrow(() => JSON.parse(fit({ text: 'y'.repeat(5000) }, { limit: 2000 })));
+});
+
+/** Item details are locked; the bulk request still answers. */
+function lockedZoho() {
+  const calls = { details: 0, bulk: 0 };
+  const item = { itemId: '1', itemNo: 123, itemName: 'KEY-I123 - x', statusName: 'To do', ownerId: ['100'], createdBy: '200' };
+  const http = async url => {
+    const u = new URL(url), action = u.searchParams.get('action');
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+    if (u.pathname.endsWith('/token')) return json({ access_token: 't', expires_in: 3600 });
+    if (action === 'details') { calls.details++; return json({ code: 7602.1, message: 'Given URL locked for this team.', status: 'failed' }, 400); }
+    if (action === 'multipledetails') { calls.bulk++; return json({ status: 'success', items: [item], userDisplayName: { 100: 'Asha Rao', 200: 'Ravi Kumar' } }); }
+    if (u.pathname.endsWith('/sprints/')) return json({ status: 'success', sprints: [] });
+    return json({ status: 'success', items: [item] });
+  };
+  return { zoho: new Zoho(http), calls };
+}
+const one = [{ sprintId: '9000000001', itemId: '1', itemName: 'KEY-I123 - x' }];
+
+test('a lock is asked once, then left alone, and tickets still show from bulk', async () => {
+  const f = lockedZoho();
+  const out = await showMany(f.zoho, one);
+  assert.equal(out.tickets[0].status, 'To do');
+  assert.match(out.notes[0], /locked/);
+  await assert.rejects(f.zoho.details('9000000001', '1'), ZohoLocked);
+  assert.equal(f.calls.details, 1);
+});
+
+test('basic fields never read tickets one by one', async () => {
+  const f = lockedZoho();
+  const out = await showMany(f.zoho, one, ['title', 'assignees']);
+  assert.deepEqual(out.tickets[0], { number: '123', title: 'KEY-I123 - x', assignees: ['Asha Rao'] });
+  assert.deepEqual(f.calls, { details: 0, bulk: 1 });
+});

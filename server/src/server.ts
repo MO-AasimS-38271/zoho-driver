@@ -10,13 +10,14 @@ import { attachments, history, myDay } from './extras.js';
 import { myTeam, setTeam } from './team.js';
 import { describeFields, loadFields, ticketValues } from './fields.js';
 import { find } from './index.js';
-import { assign, locate, move, MoveArgs, show, today } from './tickets.js';
+import { assign, locate, move, MoveArgs, showMany, today } from './tickets.js';
+import { fit } from './reply.js';
 import { Zoho } from './zoho.js';
 
 const server = new McpServer({ name: 'zoho-driver', version: '0.1.0' });
 const zoho = new Zoho();
 
-const reply = (value: unknown) => ({ content: [{ type: 'text' as const, text: JSON.stringify(value, null, 1) }] });
+const reply = (value: unknown) => ({ content: [{ type: 'text' as const, text: fit(value, { indent: 1 }) }] });
 const tickets = z.array(z.string()).min(1).describe('Ticket numbers: "I123", "KEY-I123" or "123"');
 const sprint = z.string().optional().describe('Sprint name or id, "current" or "backlog". Leave out to find the ticket wherever it is.');
 const apply = z.boolean().default(false).describe('false only previews. Set true to write to Zoho.');
@@ -40,13 +41,9 @@ server.registerTool('find_tickets', {
 }, async a => reply(await find(zoho, a)));
 
 server.registerTool('show_tickets', {
-  description: 'Status, assignees, reporter, dates, custom fields and description of tickets.',
-  inputSchema: { tickets, sprint },
-}, async a => {
-  const out = [];
-  for (const f of await locate(zoho, a.tickets, a.sprint)) out.push(await show(zoho, f));
-  return reply(out);
-});
+  description: 'Status, assignees, reporter, dates, custom fields and description of tickets. Custom fields are read for up to 50 per call; asking only for basic fields (title, status, type, sprint, assignees, raisedBy, points, description) is much lighter for any number.',
+  inputSchema: { tickets, sprint, fields: z.array(z.string()).optional().describe('Return only these, e.g. ["title", "status", "Business"]') },
+}, async a => reply(await showMany(zoho, await locate(zoho, a.tickets, a.sprint), a.fields)));
 
 server.registerTool('ticket_attachments', {
   description: 'List the files on a ticket, or download them to ~/Downloads/zoho/<ticket>/.',

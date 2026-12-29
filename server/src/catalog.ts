@@ -6,6 +6,8 @@ import { workspace } from './workspace.js';
 import { customFields } from './fields.js';
 import { resolveSprint } from './index.js';
 import { locate } from './tickets.js';
+import { fit } from './reply.js';
+import { pickRaw } from './pick.js';
 import { Json, Zoho } from './zoho.js';
 
 export interface Endpoint {
@@ -22,7 +24,8 @@ export function describe(e: Endpoint): string {
   const names = e.params.filter(p => !p.name.startsWith('I-') && p.name !== 'jsontmpl')
     .map(p => `${p.name}${p.required ? '*' : ''}:${p.type}`);
   const action = e.example.action ? ` (action=${e.example.action})` : '';
-  return `${e.name}. ${e.method} ${e.path}${action}${names.length ? `. params: ${names.join(', ')}` : ''}`.slice(0, 900);
+  const bulk = e.id === 'get_multiple_item_details' ? ' Up to 50 tickets per call; custom fields are NOT included.' : '';
+  return `${e.name}.${bulk} ${e.method} ${e.path}${action}${names.length ? `. params: ${names.join(', ')}` : ''}`.slice(0, 900);
 }
 
 /** Fills the path and parameters. Separate from sending, so a write can be previewed. */
@@ -51,8 +54,6 @@ export async function build(zoho: Zoho, e: Endpoint, a: Json) {
   return { method: e.method, path, params, ...(a.body === undefined ? {} : { body: a.body }) };
 }
 
-const LIMIT = 80_000;
-
 export function registerCatalog(server: McpServer, zoho: Zoho) {
   for (const e of CATALOG) {
     const inputSchema: Record<string, z.ZodTypeAny> = {
@@ -67,6 +68,7 @@ export function registerCatalog(server: McpServer, zoho: Zoho) {
       inputSchema.custom_fields = z.record(z.any()).optional().describe('Custom fields by the name shown in Zoho, e.g. {"Dev Start Date": "..."}');
     }
     if (e.json) inputSchema.body = z.any().optional().describe('JSON body');
+    if (!writes) inputSchema.fields = z.array(z.string()).optional().describe('Return only these per ticket, e.g. ["title", "status"]');
     if (upload) inputSchema.file = z.string().describe('Absolute path of the file to upload');
     server.registerTool(`sprints_${e.id}`, {
       description: describe(e),
@@ -76,10 +78,14 @@ export function registerCatalog(server: McpServer, zoho: Zoho) {
       const request = await build(zoho, e, a);
       if (writes && !a.apply) return { content: [{ type: 'text' as const, text: `PREVIEW, nothing sent:\n${JSON.stringify({ ...request, file: a.file }, null, 1)}` }] };
       const reply = await zoho.request(request.method, request.path, request.params, upload ? a.file : undefined, request.body);
-      const text = JSON.stringify(reply);
+      let data: Json = reply;
+      if (!writes && a.fields?.length && Array.isArray(reply.items)) {
+        const picked = await pickRaw(zoho, reply.items, a.fields);
+        data = { ...picked, next: reply.next, nextIndex: reply.nextIndex, status: reply.status };
+      }
       return {
         isError: reply.status === 'failed' || reply.status === 'failure',
-        content: [{ type: 'text' as const, text: text.length > LIMIT ? `${text.slice(0, LIMIT)}\n... cut at ${LIMIT} of ${text.length} characters; ask for fewer records (range)` : text }],
+        content: [{ type: 'text' as const, text: fit(data, { index: request.params.index === undefined ? undefined : Number(request.params.index) }) }],
       };
     });
   }
